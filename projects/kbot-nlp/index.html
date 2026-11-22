@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KBot.NLP Code · Karim Nasereddin</title>
+<meta name="description" content="Source code for KBot.NLP, a Python text summarizer built with LexRank, NLTK, Sumy and Tkinter.">
+<link rel="icon" href="../../assets/favicon.svg">
+<script>
+  try { var t = localStorage.getItem("theme-v2"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root {
+  --bg: #f5f2ec; --surface: #fffdf9; --line: rgba(26,31,43,.1);
+  --text: #1a1f2b; --text-2: #4f5565; --text-3: #7c8190;
+  --accent: #2f6fed; --accent-ink: #fff;
+  --code-bg: #0f1b2d; --code-text: #e3e8f2; --code-ln: #5b6a85;
+  --c: #7f8ba1; --s: #f0b866; --k: #8fb3ff; --f: #7fd8c4; --n: #f08fa8; --b: #c7a6ff;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0b1220; --surface: #131d2f; --line: rgba(233,237,244,.1);
+  --text: #e9edf4; --text-2: #a5afc0; --text-3: #7f8ba1;
+  --accent: #7fa8ff; --accent-ink: #0b1424;
+  --code-bg: #0f1828; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1220; --surface: #131d2f; --line: rgba(233,237,244,.1);
+    --text: #e9edf4; --text-2: #a5afc0; --text-3: #7f8ba1;
+    --accent: #7fa8ff; --accent-ink: #0b1424;
+    --code-bg: #0f1828; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 1rem/1.6 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wrap { max-width: 1000px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem) 4rem; }
+.back { display: inline-flex; gap: .4rem; align-items: center; color: var(--text-2); text-decoration: none; font-size: .9rem; }
+.back:hover { color: var(--accent); }
+.eyebrow { margin: 2rem 0 .4rem; font: 500 .75rem/1 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+h1 { margin: 0; font: 400 clamp(2.2rem, 1.6rem + 3vw, 3.6rem)/1.05 "Instrument Serif", Georgia, serif; }
+.lede { margin: .8rem 0 0; max-width: 60ch; color: var(--text-2); }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.chips li { padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; color: var(--text-2); background: var(--surface); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+  margin-top: 2rem; padding: .7rem .9rem .7rem 1.1rem; background: var(--code-bg); color: var(--code-text);
+  border-radius: 14px 14px 0 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.file { font: 500 .85rem "Geist Mono", ui-monospace, monospace; }
+.file span { color: var(--code-ln); margin-left: .5rem; }
+.actions { display: flex; gap: .5rem; }
+.btn { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .85rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18); background: transparent; color: var(--code-text);
+  font: 500 .82rem "Geist", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.btn:hover { background: rgba(255,255,255,.08); }
+.btn:focus-visible, .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+pre { margin: 0; padding: 1rem 0 1.25rem; overflow-x: auto; background: var(--code-bg); color: var(--code-text);
+  border-radius: 0 0 14px 14px; font: 400 .84rem/1.65 "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  counter-reset: ln; tab-size: 4; }
+code { display: block; min-width: max-content; }
+.ln { display: block; padding: 0 1.25rem 0 0; }
+.ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 3.2rem; padding-right: 1rem;
+  text-align: right; color: var(--code-ln); user-select: none; }
+.c { color: var(--c); font-style: italic; } .s { color: var(--s); } .k { color: var(--k); }
+.f { color: var(--f); } .n { color: var(--n); } .b { color: var(--b); }
+.note { margin-top: 1rem; font-size: .85rem; color: var(--text-3); }
+@media (max-width: 600px) { pre { font-size: .76rem; } .ln::before { width: 2.4rem; padding-right: .7rem; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="../../project.html?id=kbot-nlp">&larr; Back to KBot.NLP</a>
+  <p class="eyebrow">Source code</p>
+  <h1>KBot.NLP</h1>
+  <p class="lede">A desktop text summarizer I wrote in Python for my high school Computer Science final project. Paste in a long passage and it returns the three sentences that matter most, ranked with the LexRank algorithm.</p>
+  <ul class="chips"><li>Python</li><li>Tkinter</li><li>Sumy (LexRank)</li><li>NLTK</li><li>spaCy</li></ul>
+
+  <div class="bar">
+    <div class="file">assignment.py<span>152 lines</span></div>
+    <div class="actions">
+      <button class="btn" id="copy" type="button">Copy</button>
+      <a class="btn" href="assignment.py" download>Download .py</a>
+    </div>
+  </div>
+  <pre><code id="code"><span class="ln"><span class="c">#-----------------------------------------------------------------------------</span></span><span class="ln"><span class="c"># Name:        KBot.NLP (assignment.py)</span></span><span class="ln"><span class="c"># Purpose:     A desktop text summarizer. Paste in long text and it returns</span></span><span class="ln"><span class="c">#              the key sentences, chosen by the LexRank algorithm.</span></span><span class="ln"><span class="c">#</span></span><span class="ln"><span class="c"># Author:      Karim Nasereddin</span></span><span class="ln"><span class="c"># Created:     2024 (high school Computer Science final project)</span></span><span class="ln"><span class="c">#-----------------------------------------------------------------------------</span></span><span class="ln"><span class="c">#</span></span><span class="ln"><span class="c">#Features Added:</span></span><span class="ln"><span class="c">#   Two functioning Screens</span></span><span class="ln"><span class="c">#   Scrollable Text Boxes</span></span><span class="ln"><span class="c">#   GUI Window that is Interactive</span></span><span class="ln"><span class="c">#   Sentence Counter</span></span><span class="ln"><span class="c">#   LexRank Summarizer</span></span><span class="ln"><span class="c">#   NLP and NLTK libraries</span></span><span class="ln"><span class="c">#   ...</span></span><span class="ln"><span class="c">#-----------------------------------------------------------------------------</span></span><span class="ln"></span><span class="ln"><span class="k">import</span> tkinter <span class="k">as</span> tk</span><span class="ln"><span class="k">from</span> tkinter.scrolledtext <span class="k">import</span> ScrolledText</span><span class="ln"></span><span class="ln"><span class="c"># A GUI interface for the user</span></span><span class="ln"><span class="k">import</span> nltk</span><span class="ln"><span class="k">import</span> nltk;nltk.download(<span class="s">&#x27;punkt&#x27;</span>)</span><span class="ln"><span class="c"># NLTK to help digest and consume words and text </span></span><span class="ln"></span><span class="ln"><span class="c"># A parser takes the list of tokens from the tokenizer and turns it into an abstract syntax tree</span></span><span class="ln"><span class="k">from</span> sumy.parsers.plaintext <span class="k">import</span> PlaintextParser</span><span class="ln"><span class="c"># Tokenizer Breaks a stream of text into tokens, usually by looking for whitespace (tabs, spaces, new lines).</span></span><span class="ln"><span class="k">from</span> sumy.nlp.tokenizers <span class="k">import</span> Tokenizer</span><span class="ln"><span class="c"># Sumy is a library bank  that is filled with a bunch algorithms to summarize text.</span></span><span class="ln"><span class="k">from</span> sumy.summarizers.lex_rank <span class="k">import</span> LexRankSummarizer <span class="k">as</span> Summarizer</span><span class="ln"><span class="c"># A stemmer is to reduce an inflected word down to its word stem.</span></span><span class="ln"><span class="k">from</span> sumy.nlp.stemmers <span class="k">import</span> Stemmer</span><span class="ln"></span><span class="ln"></span><span class="ln"><span class="c"># Spacy is a pre-trained NLP</span></span><span class="ln"><span class="k">import</span> spacy</span><span class="ln"><span class="c">#This allows us to identify the most common words that are often useful to filter out (i.e. STOP_WORDS) as well as the punctuation (i.e. punctuation).</span></span><span class="ln"><span class="c"># The nlargest function is used to extract a percentage of the  important sentences.</span></span><span class="ln"><span class="k">from</span> spacy.lang.en.stop_words <span class="k">import</span> STOP_WORDS</span><span class="ln"><span class="k">from</span> string <span class="k">import</span> punctuation</span><span class="ln"><span class="k">from</span> heapq <span class="k">import</span> nlargest</span><span class="ln"></span><span class="ln">Language = <span class="s">&quot;English&quot;</span></span><span class="ln">sentenceCount = <span class="n">3</span></span><span class="ln"></span><span class="ln"><span class="c"># SUMMARY COMMAND BUTTON FUNCTION</span></span><span class="ln"><span class="k">def</span> <span class="f">buttonClick</span>():</span><span class="ln">    <span class="c"># Get userInput and summarize it using LexRank Summarizer Function</span></span><span class="ln">    user_input = userInput.get(<span class="s">&quot;1.0&quot;</span>, <span class="s">&quot;end-1c&quot;</span>)</span><span class="ln">    summarized_text = summarizerFunc(user_input)</span><span class="ln">    <span class="c"># Change states of the UserOutput Box to paste summarized text and delete any previous words from before</span></span><span class="ln">    userOutput.config(state=<span class="s">&#x27;normal&#x27;</span>)</span><span class="ln">    userOutput.delete(<span class="s">&quot;1.0&quot;</span>, tk.END)</span><span class="ln">    userOutput.insert(tk.END, summarized_text)</span><span class="ln">    userOutput.config(state=<span class="s">&#x27;readonly&#x27;</span>)</span><span class="ln"></span><span class="ln"><span class="c"># ABOUT ME BUTTON FUNCTION</span></span><span class="ln"><span class="k">def</span> <span class="f">aboutMe</span>():</span><span class="ln">    <span class="k">global</span> window <span class="c"># Main window </span></span><span class="ln">    window.withdraw()  <span class="c"># Hide the main window</span></span><span class="ln">    about_window = tk.Tk()  <span class="c"># Create a new top-level window</span></span><span class="ln">    about_window.title(<span class="s">&quot;About Me&quot;</span>)</span><span class="ln">    <span class="c"># Create a text widget with wrapping </span></span><span class="ln">    about_text = tk.Text(about_window, wrap=tk.WORD) </span><span class="ln">    <span class="c"># Set the text for the about page</span></span><span class="ln">    about_text.insert(tk.END, <span class="s">&quot;Welcome to Kbot.NLP, your ultimate tool for effortless text summarization!\n\n&quot;</span></span><span class="ln">                       <span class="s">&quot;Kbot.NLP is designed to transform lengthy documents into concise and clear summaries, helping you save time and quickly grasp the essential information.\n\n&quot;</span></span><span class="ln">                       <span class="s">&quot;Whether you&#x27;re a student, professional, or just someone who deals with a lot of text, Kbot.NLP is here to make your life easier.\n\n&quot;</span></span><span class="ln">                       <span class="s">&quot;Thank you for choosing Kbot.NLP. We are committed to continually improving our tool and welcome any feedback or suggestions you may have.\n\n&quot;</span></span><span class="ln">                       <span class="s">&quot;Explore the future of text summarization with Kbot.NLP today!&quot;</span>)</span><span class="ln">    <span class="c"># Make the text widget read-only</span></span><span class="ln">    about_text.config(state=tk.DISABLED)</span><span class="ln">    <span class="c"># Pack the text widget into the window</span></span><span class="ln">    about_text.pack(expand=<span class="k">True</span>, fill=tk.BOTH)</span><span class="ln">    <span class="c"># Add a button to close the window</span></span><span class="ln">    closeButton = tk.Button(about_window, text=<span class="s">&quot;Close&quot;</span>, command=about_window.destroy)</span><span class="ln">    closeButton.pack(pady=<span class="n">10</span>)</span><span class="ln"></span><span class="ln"></span><span class="ln"><span class="c">#  def buttonClick():</span></span><span class="ln"><span class="c">#     user_input = userInput.get(&quot;1.0&quot;, &quot;end-1c&quot;)</span></span><span class="ln"><span class="c">#     try:</span></span><span class="ln"><span class="c">#         sentenceCount = int(sentenceInput.get(&quot;1.0&quot;, &quot;end-1c&quot;))</span></span><span class="ln"><span class="c">#         summarized_text = summarizerFunc(user_input, sentenceCount)</span></span><span class="ln"><span class="c">#         userOutput.config(state=&#x27;normal&#x27;)</span></span><span class="ln"><span class="c">#         userOutput.delete(&quot;1.0&quot;, tk.END)</span></span><span class="ln"><span class="c">#         userOutput.insert(tk.END, summarized_text)</span></span><span class="ln"><span class="c">#         userOutput.config(state=&#x27;readonly&#x27;)</span></span><span class="ln"><span class="c">#     except ValueError:</span></span><span class="ln"><span class="c">#         userOutput.config(state=&#x27;normal&#x27;)</span></span><span class="ln"><span class="c">#         userOutput.delete(&quot;1.0&quot;, tk.END)</span></span><span class="ln"><span class="c">#         userOutput.insert(tk.END, &quot;Please enter a valid number for sentence count.&quot;)</span></span><span class="ln"><span class="c">#         userOutput.config(state=&#x27;readonly&#x27;)</span></span><span class="ln"></span><span class="ln"><span class="c"># LEX SUMMARIZER FUNCTION</span></span><span class="ln"><span class="k">def</span> <span class="f">summarizerFunc</span>(user_input):</span><span class="ln">    <span class="c"># break down the given text into readable lists for the code to read.</span></span><span class="ln">    parser = PlaintextParser.from_string(user_input, Tokenizer(<span class="s">&quot;english&quot;</span>))</span><span class="ln">    lex_summarizer = Summarizer()</span><span class="ln">    <span class="c"># Use the LexRank scoring text summarization method for the summarizer ( many other methods such as Luhn Sum)</span></span><span class="ln">    summary = lex_summarizer(parser.document,<span class="n">3</span>)</span><span class="ln">    summaryList = [<span class="b">str</span>(sentence) <span class="k">for</span> sentence <span class="k">in</span> summary]</span><span class="ln">    result = <span class="s">&#x27; &#x27;</span>.join(summaryList)</span><span class="ln">    <span class="k">return</span> result </span><span class="ln"></span><span class="ln"><span class="k">def</span> <span class="f">textAnalyzer</span>():</span><span class="ln">    nlp = spacy.load(<span class="s">&#x27;en_core_web_sm&#x27;</span>)</span><span class="ln">    doc = nlp(userInput)</span><span class="ln">    allData = [(<span class="s">&#x27;Token:{},\n lemma:{}&#x27;</span>.<span class="b">format</span>(token.text,token.lemma_)) <span class="k">for</span> token <span class="k">in</span> doc]</span><span class="ln">    <span class="k">return</span> allData</span><span class="ln"></span><span class="ln"></span><span class="ln"><span class="c"># ALL WINDOW TKINTER FUNCTIONS</span></span><span class="ln">window = tk.Tk()</span><span class="ln">window[<span class="s">&#x27;bg&#x27;</span>] = <span class="s">&quot;#f7cc7c&quot;</span></span><span class="ln"></span><span class="ln"><span class="c"># Titles and Text</span></span><span class="ln">label = tk.Label(text=<span class="s">&quot;Please Input your Text above, and press enter!&quot;</span>)</span><span class="ln">label.place(relx=<span class="n">0.2</span>, rely=<span class="n">0.5</span>, anchor=<span class="s">&#x27;s&#x27;</span>)</span><span class="ln">descp = tk.Label(text=<span class="s">&quot;Place long essay/pargraph here&quot;</span>)</span><span class="ln">descp.place(relx=<span class="n">0.38</span>, rely=<span class="n">0.3</span>, anchor=<span class="s">&#x27;s&#x27;</span>)</span><span class="ln"></span><span class="ln"><span class="c"># Buttons and Text Boxes</span></span><span class="ln">userInput = ScrolledText(window, width=<span class="n">50</span>, height=<span class="n">10</span>, font=(<span class="s">&#x27;Arial 12&#x27;</span>))</span><span class="ln">userInput.place(relx=<span class="n">0.2</span>, rely=<span class="n">0.2</span>, anchor=<span class="s">&#x27;n&#x27;</span>)</span><span class="ln">userOutput = ScrolledText(window, width=<span class="n">50</span>, height=<span class="n">10</span>, font=(<span class="s">&#x27;Arial 12&#x27;</span>), state=<span class="s">&#x27;disabled&#x27;</span>)</span><span class="ln">userOutput.place(relx=<span class="n">0.2</span>, rely=<span class="n">0.5</span>, anchor=<span class="s">&#x27;n&#x27;</span>)</span><span class="ln">sentenceInput = ScrolledText(window, width=<span class="n">15</span>, height=<span class="n">3</span>, font=(<span class="s">&#x27;Arial 12&#x27;</span>))</span><span class="ln">sentenceInput.place(relx=<span class="n">0.2</span>, rely=<span class="n">0.1</span>, anchor=<span class="s">&#x27;n&#x27;</span>)</span><span class="ln">sentenceInputLabel = tk.Label(text=<span class="s">&quot;Number of Sentences:&quot;</span>)</span><span class="ln">sentenceInputLabel.place(relx=<span class="n">0.2</span>, rely=<span class="n">0.05</span>, anchor=<span class="s">&#x27;n&#x27;</span>)</span><span class="ln">aboutButton = tk.Button(window, text=<span class="s">&quot;About Me&quot;</span>, command=aboutMe)</span><span class="ln">aboutButton.pack()</span><span class="ln"></span><span class="ln"></span><span class="ln">button = tk.Button(window, text=<span class="s">&quot;Press Me&quot;</span>, command=buttonClick)</span><span class="ln">button.pack()</span><span class="ln"></span><span class="ln">userInput.bind(<span class="s">&quot;&lt;Return&gt;&quot;</span>, buttonClick)</span><span class="ln"></span><span class="ln">window.mainloop()</span><span class="ln"></span><span class="ln"></span><span class="ln"></span><span class="ln"><span class="c"># Pip install sumy</span></span><span class="ln"><span class="c"># Pip install nltk</span></span><span class="ln"><span class="c"># Pip install stemming</span></span><span class="ln"><span class="c"># Pip install spacy </span></span><span class="ln"><span class="c"># Pip install lexrank</span></span></code></pre>
+  <p class="note">To run it: <code style="display:inline;min-width:0;font-family:'Geist Mono',monospace">pip install sumy nltk spacy</code>, then <code style="display:inline;min-width:0;font-family:'Geist Mono',monospace">python assignment.py</code>.</p>
+</main>
+<script>
+  document.getElementById("copy").addEventListener("click", function () {
+    var btn = this, text = document.getElementById("code").innerText;
+    function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = "Copy"; }, 1600); }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done("Copied"); }, function () { done("Couldn't copy"); });
+    else done("Couldn't copy");
+  });
+</script>
+</body>
+</html>
