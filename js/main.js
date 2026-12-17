@@ -55,6 +55,7 @@
     camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
     arrow: '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     arrowUp: '<svg class="arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+    chevron: '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     sun: '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     moon: '<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>',
@@ -240,8 +241,17 @@
   // The project detail page counts as "Projects" in the nav.
   const activeNav = page === "project" ? "projects" : page;
   const cur = (id) => (id === activeNav ? ' aria-current="page"' : "");
-  // The resume opens as a PDF in a new tab (every browser and phone can show it).
-  const resumeLink = (cls, text) => `<a class="${cls}" href="${esc(C.resume.pdf)}" target="_blank" rel="noopener">${text}</a>`;
+  // There are two resumes (Finance and Data Analytics, listed in content.js).
+  // Each resume button opens a small menu to pick one; the PDF opens in a new tab.
+  const RES = C.resume.versions;
+  const resumeMenu = (btnCls, text, wrapCls = "") => `
+    <div class="resume-menu ${wrapCls}">
+      <button class="${btnCls}" type="button" aria-expanded="false" aria-haspopup="true">${text} ${I.chevron}</button>
+      <div class="resume-pop" hidden>
+        ${RES.map((r) => `<a class="resume-opt" href="${esc(r.pdf)}" target="_blank" rel="noopener">
+          <span><span class="resume-opt-name">${esc(r.label)}</span><span class="resume-opt-note">${esc(r.note)}</span></span>${I.arrowUp}</a>`).join("")}
+      </div>
+    </div>`;
 
   function renderChrome() {
     const S = C.site;
@@ -262,7 +272,7 @@
             <span class="nav-dot" aria-hidden="true"></span>
           </nav>
           <div class="header-actions">
-            ${resumeLink("btn btn--sm btn--primary btn-resume", `Resume ${I.arrowUp}`)}
+            ${resumeMenu("btn btn--sm btn--primary", "Resume", "resume-menu--right btn-resume")}
             <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">${I.moon}${I.sun}</button>
             <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
               <span class="menu-toggle-inner"><span></span><span></span></span>
@@ -276,7 +286,9 @@
             .map((n, i) => `<li><a class="m-link" href="${n.href}"${cur(n.id)} style="transition-delay:${(0.04 * i).toFixed(2)}s"><span class="label">0${i + 1}</span>${n.label}</a></li>`).join("")}
         </ul>
         <div class="mobile-menu-foot">
-          ${resumeLink("btn btn--primary", `View my resume ${I.arrowUp}`)}
+          <div class="btn-row">
+            ${RES.map((r, i) => `<a class="btn ${i === 0 ? "btn--primary" : ""}" href="${esc(r.pdf)}" target="_blank" rel="noopener">${esc(r.label)} resume ${I.arrowUp}</a>`).join("")}
+          </div>
           <a class="text-link" href="mailto:${esc(S.email)}">${esc(S.email)}</a>
           <div class="btn-row">
             <a class="btn btn--sm" href="${esc(S.linkedin)}" target="_blank" rel="noopener">LinkedIn ${I.arrowUp}</a>
@@ -303,8 +315,7 @@
                 <li><a href="experience.html">Experience & Education</a></li><li><a href="projects.html">Projects</a></li>
               </ul></div>
               <div><span class="label">Resume</span><ul>
-                <li>${resumeLink("", "View the PDF")}</li>
-                <li><a href="${esc(C.resume.pdf)}" download="${esc(C.resume.downloadName)}">Download</a></li>
+                ${RES.map((r) => `<li><a href="${esc(r.pdf)}" target="_blank" rel="noopener">${esc(r.label)} (PDF)</a></li>`).join("")}
               </ul></div>
               <div><span class="label">Connect</span><ul>
                 <li><a href="mailto:${esc(S.email)}">Email</a></li>
@@ -707,7 +718,7 @@
             <p class="hero-desc hero-anim" style="animation-delay:.32s">${esc(H.introBody)}</p>
             <div class="btn-row hero-anim" style="animation-delay:.4s">
               <a class="btn btn--primary" href="projects.html">See my projects ${I.arrow}</a>
-              ${resumeLink("btn", `View resume ${I.arrowUp}`)}
+              ${resumeMenu("btn", "View resume")}
               <a class="btn" href="about.html">About me</a>
             </div>
           </div>
@@ -810,7 +821,7 @@
             <h1 class="hero-anim" style="animation-delay:.05s">${accent(A.heading)}</h1>
             <p class="lede hero-anim" style="animation-delay:.12s;margin-bottom:2rem">${esc(A.lede)}</p>
             <div class="btn-row hero-anim" style="animation-delay:.18s">
-              ${resumeLink("btn btn--primary", `View my resume ${I.arrowUp}`)}
+              ${resumeMenu("btn btn--primary", "View my resume")}
               <a class="btn" href="contact.html">Get in touch</a>
             </div>
           </div>
@@ -878,7 +889,7 @@
     const jump = `
       <nav class="jump hero-anim" style="animation-delay:.18s" aria-label="On this page">
         ${parts.map((p) => `<a href="#${p.id}">${esc(p.label)}</a>`).join("")}
-        <a class="jump-resume" href="${esc(C.resume.pdf)}" download="${esc(C.resume.downloadName)}">${I.download} Resume</a>
+        ${resumeMenu("jump-resume", `${I.download} Resume`)}
       </nav>`;
 
     // Education extras, each hidden until filled in.
@@ -1027,6 +1038,7 @@
           <h1 class="hero-anim" style="animation-delay:.05s">${esc(p.title)}</h1>
           <p class="lede hero-anim" style="animation-delay:.12s">${esc(p.summary)}</p>
           ${links ? `<div class="btn-row hero-anim" style="animation-delay:.16s;margin-top:1.75rem">${links}</div>` : ""}
+          ${p.liveNote ? `<p class="pd-note hero-anim" style="animation-delay:.18s">${esc(p.liveNote)}</p>` : ""}
           <div class="pd-meta hero-anim" style="animation-delay:.2s">
             <div><span class="label">Role</span><span class="value">${esc(p.role)}</span></div>
             <div><span class="label">When</span><span class="value">${esc(p.dates)}</span></div>
@@ -1143,9 +1155,9 @@
             <a class="card contact-item reveal" href="${esc(S.github)}" target="_blank" rel="noopener">
               <span class="ic">${I.github}</span><span class="txt"><span class="label">GitHub</span><span class="val">karimnasereddin</span></span><span class="go">${I.arrowUp}</span>
             </a>
-            <a class="card contact-item reveal" href="${esc(R.pdf)}" download="${esc(R.downloadName)}">
-              <span class="ic">${I.file}</span><span class="txt"><span class="label">Resume · PDF</span><span class="val">Download (updated ${esc(R.lastUpdated)})</span></span><span class="go">${I.download}</span>
-            </a>
+            ${R.versions.map((r) => `<a class="card contact-item reveal" href="${esc(r.pdf)}" download="${esc(r.downloadName)}">
+              <span class="ic">${I.file}</span><span class="txt"><span class="label">${esc(r.label)} resume · PDF</span><span class="val">Download (updated ${esc(R.lastUpdated)})</span></span><span class="go">${I.download}</span>
+            </a>`).join("")}
             ${S.phone ? `<a class="card contact-item reveal" href="tel:${esc(S.phone.replace(/[^\d+]/g, ""))}">
               <span class="ic">${I.phone}</span><span class="txt"><span class="label">Phone</span><span class="val">${esc(S.phone)}</span></span><span class="go">${I.arrowUp}</span>
             </a>` : ""}
@@ -1191,6 +1203,48 @@
     });
   }
 
+  // Resume menus: click the button to open, click anywhere else or press Escape to close.
+  function initResumeMenus() {
+    // Each menu's list is moved to the end of the page, so it floats above
+    // everything and no section or animation can cut it off.
+    document.querySelectorAll(".resume-menu").forEach((m, i) => {
+      const pop = $(".resume-pop", m), btn = $("button", m);
+      pop.id = `resume-pop-${i}`;
+      btn.setAttribute("aria-controls", pop.id);
+      document.body.appendChild(pop);
+    });
+    const popOf = (btn) => document.getElementById(btn.getAttribute("aria-controls"));
+    const closeAll = (except) => document.querySelectorAll(".resume-menu > button").forEach((b) => {
+      if (b === except) return;
+      b.setAttribute("aria-expanded", "false");
+      popOf(b).hidden = true;
+    });
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".resume-menu > button");
+      if (!btn) return closeAll();
+      const open = btn.getAttribute("aria-expanded") === "true", pop = popOf(btn);
+      closeAll(btn);
+      btn.setAttribute("aria-expanded", String(!open));
+      pop.hidden = open;
+      if (open) return;
+      // Place it under the button, kept inside the screen.
+      const r = btn.getBoundingClientRect(), w = pop.offsetWidth, vw = document.documentElement.clientWidth;
+      const left = btn.parentElement.classList.contains("resume-menu--right") ? r.right - w : r.left;
+      pop.style.left = Math.max(12, Math.min(left, vw - w - 12)) + "px";
+      pop.style.top = r.bottom + 8 + "px";
+      // Opened with the keyboard (Enter/Space)? Move focus into the menu.
+      if (e.detail === 0) $(".resume-opt", pop).focus({ preventScroll: true });
+    });
+    // Close on scroll or resize, since the menu doesn't move with the page.
+    addEventListener("scroll", () => closeAll(), { passive: true });
+    addEventListener("resize", () => closeAll());
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const open = document.querySelector('.resume-menu > button[aria-expanded="true"]');
+      if (open) { closeAll(); open.focus(); }
+    });
+  }
+
   // -----------------------------------------------------------------------
   // START
   // -----------------------------------------------------------------------
@@ -1210,4 +1264,5 @@
   initReveal();
   initRoleToggles();
   initLightbox();
+  initResumeMenus();
 })();

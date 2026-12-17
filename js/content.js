@@ -38,14 +38,28 @@ const siteContent = {
   },
 
   // ---------------------------------------------------------------------
-  // RESUME: the "Resume" button in the header opens this PDF.
-  // To update: replace assets/resume.pdf with the new file (same name),
-  // then change lastUpdated.
+  // RESUMES: every "Resume" button opens a menu with these two PDFs.
+  // To update one: replace its file in assets/ (keep the same name),
+  // then change lastUpdated. The first one is listed first everywhere.
+  // (assets/resume.pdf is an extra copy of the Finance resume, so older
+  // links people already have keep working. Replace it too when updating.)
   // ---------------------------------------------------------------------
   resume: {
-    pdf: "assets/resume.pdf",
-    downloadName: "Karim-Nasereddin-Resume.pdf",
-    lastUpdated: "November 2026", // EDIT HERE
+    lastUpdated: "December 2026", // EDIT HERE
+    versions: [ // EDIT HERE
+      {
+        label: "Finance",
+        note: "Finance, strategy and client-facing roles",
+        pdf: "assets/resume-finance.pdf",
+        downloadName: "Karim-Nasereddin-Resume-Finance.pdf",
+      },
+      {
+        label: "Data Analytics",
+        note: "Data, modelling and analytics roles",
+        pdf: "assets/resume-data.pdf",
+        downloadName: "Karim-Nasereddin-Resume-Data-Analytics.pdf",
+      },
+    ],
   },
 
   // ---------------------------------------------------------------------
@@ -66,7 +80,7 @@ const siteContent = {
     // The row of quick highlights under the hero. Only real, checkable facts.
     highlights: [ // EDIT HERE
       { value: "1,700+", label: "first-year BBA students in the Cineplex case. My team reached the semi-finals." },
-      { value: "1,500+", label: "visits on Scrub In!, the Roblox game I designed and launched." },
+      { value: "6,000+", label: "visits across the two Roblox games I designed and launched." },
       { value: "Provincials", label: "reached with DECA while leading my high school chapter." },
     ],
 
@@ -86,7 +100,7 @@ const siteContent = {
     heading: "Hi, I'm *Karim*.",
     lede:
       "A Wilfrid Laurier BBA student intending to pursue a Finance concentration " +
-      "and a Financial Mathematics minor, with strong interests in private equity, " +
+      "and a Financial Mathematics & Analytics minor, with strong interests in private equity, " +
       "financial analysis and data analytics.", // EDIT HERE
 
     portrait: "assets/photos/portrait-trail.jpg", // EDIT HERE
@@ -205,13 +219,14 @@ const siteContent = {
       icon: "presentation",
       organization: "DECA, Garth Webb Secondary School",
       place: "Oakville, ON",
-      dates: "Sep 2023 – Jun 2025",
+      dates: "Sept 2024 – Jun 2025",
       highlights: [
         "Helped lead my high school's DECA chapter and headed its Entrepreneurship cluster.",
-        "Competed in business case events and advanced to provincials.",
+        "Advanced to the 2024-25 Provincials, pitching GoodGather to the judges.",
       ],
       details: [
-        "Ran peer-coaching sessions on leadership, analysis and presenting.",
+        "Mentored chapter members one-on-one to build their confidence for competitive events.",
+        "Hosted training sessions on case analysis, public speaking and presenting.",
         "Coached Entrepreneurship students on their business plans and pitches.",
       ],
       skills: ["Mentoring", "Leadership", "Case analysis", "Public speaking"],
@@ -275,8 +290,11 @@ const siteContent = {
       dates: "Aug 2022 – Apr 2023",
       highlights: [
         "My first job, serving customers in a busy quick-service restaurant.",
+        "Ran operations and closing for a high-volume store on holidays without supervision.",
       ],
-      details: [],
+      details: [
+        "Volunteered for the store's charity fundraising.",
+      ],
       skills: ["Customer service", "Teamwork", "Working under pressure"],
       photo: "",
     },
@@ -295,12 +313,12 @@ const siteContent = {
       place: "Remote",
       dates: "Oct 2026 – Present",
       highlights: [
-        "Launched Scrub In!, a surgery game with 1,500+ visits since its October 2026 release.",
-        "Building my second game, Reel It!, a social fishing game.",
+        "Built and published two Roblox games in Luau: Scrub In!, a surgery game, and Reel It!, a social fishing game.",
+        "6,000+ total visits and a peak of 100 players online at once.",
       ],
       details: [
         "Handle every stage myself: concept, design, building, testing and launch.",
-        "Hands-on with 3D modelling, GUI design, asset importing, scripting and gameplay features.",
+        "Designed original in-game assets (maps, 3D models, UI and icons) with Roblox Studio and Claude Design.",
       ],
       skills: ["Entrepreneurship", "Game design", "Product launch", "Project management"],
       photo: "assets/projects/scrub-in-cover.jpg",
@@ -314,16 +332,17 @@ const siteContent = {
       icon: "cart",
       organization: "SummerGlockzz",
       place: "Online",
-      dates: "Mar 2023 – Aug 2023",
+      dates: "Apr 2023 – Aug 2023",
       highlights: [
-        "Ran a summer online store at 15, selling electric water guns.",
-        "Built the website, ordering system and logo myself.",
+        "Ran a summer online store at 15, selling automatic water guns and water toys.",
+        "Built and designed the Shopify store, and set up Google Analytics and Google Tag Manager to track traffic and customer behaviour.",
       ],
       details: [
+        "Sourced products through Alibaba and AliExpress, then reworked the checkout to make buying safer and clearer for customers.",
         "Marketed on TikTok, Instagram and Facebook, following trends every day.",
-        "Ran it end to end, from picking the product to promoting it.",
+        "Ran it end to end on my own: the store, sourcing, marketing and customer service.",
       ],
-      skills: ["Entrepreneurship", "E-commerce", "Web design", "Social media marketing"],
+      skills: ["Entrepreneurship", "E-commerce", "Web analytics", "Social media marketing"],
       photo: "",
     },
   ],
@@ -369,7 +388,7 @@ const siteContent = {
         "my own Roblox group and built Scrub In! myself: the concept, controls " +
         "and mechanics, the patient cases, story, tutorial and launch.",
       highlights: [
-        "Launched publicly in October 2026 and passed 1,500 visits.",
+        "Launched publicly in October 2026. Together with Reel It!, my games have passed 6,000 visits.",
         "Two-handed controls: cut along the incision, suction blood and remove shrapnel while the other hand holds back the bleeding.",
         "A run of patient cases, from an appendix to heart and kidney transplants, with a five-strike limit before you're fired.",
         "Story cutscenes, a tutorial for new players, and co-op on the way.",
@@ -461,6 +480,43 @@ const siteContent = {
       },
     },
     {
+      id: "hospital-expense-model",
+      title: "Hospital Expense Prediction Model",
+      subtitle: "Forecasting costs for 1,300 hospitals with regression",
+      category: "Data & Analytics",
+      role: "Analysis lead · BU255 team project (3 people)",
+      dates: "Fall 2026",
+      summary:
+        "A three-phase analytics project on a dataset of 1,300 hospitals: describing " +
+        "the data, testing what drives cost, and building a regression model that " +
+        "predicts each hospital's total annual expense for budgeting and benchmarking.",
+      problemLabel: "The challenge",
+      problem:
+        "Our team acted as analysts advising senior management, who needed a reliable " +
+        "way to estimate a hospital's total expense from data they already have, " +
+        "instead of assuming every hospital costs the average.",
+      contribution:
+        "I led the analysis and the write-up, and built the final testing stage in " +
+        "Excel: running our model on hospitals it had never seen, measuring its " +
+        "errors and comparing it with a simple baseline.",
+      highlights: [
+        "Phase 1: described the data with summary statistics and charts (admissions per bed, cost per admission by ownership) and modelled large-hospital occupancy with a normal distribution.",
+        "Phase 2: built confidence intervals and ran hypothesis tests. For-profit hospitals spend about $10,500 less per admission than nonprofits (t = −12.6, p < 0.001), and fewer than 20% of large hospitals run at 80%+ occupancy.",
+        "Phase 3: split the hospitals 80/20 at random into training and test sets, then used a correlation matrix to pick predictors and avoid overlapping ones (beds and census move together, r = 0.97).",
+        "Chose a model built on admissions, outpatient visits and ownership over a beds-based one: it explained 81% of the variation in expenses, versus 74%.",
+        "On 260 hospitals the model had never seen, it cut average error by 65% compared with predicting the average for every hospital ($83M off vs $240M).",
+        "Flagged its limit: about $36M off for hospitals under 200 beds but $178M for large ones, so management should pair it with hospital-specific budgets there.",
+      ],
+      learned:
+        "How statistical analysis works in practice, from hypothesis tests to a regression model, and how to use Excel to organize and interpret a large dataset.",
+      tools: ["Excel", "Regression analysis", "Hypothesis testing", "Correlation analysis", "Confidence intervals", "Normal distribution"],
+      skills: ["Statistical analysis", "Regression modelling", "Model validation", "Data visualization", "Business communication", "Team leadership"],
+      images: [],
+      cover: "pulse",
+      github: "",
+      live: "",
+    },
+    {
       id: "student-cost-calculator",
       title: "Student Cost of Living Calculator",
       subtitle: "A budgeting app for Laurier students",
@@ -537,41 +593,42 @@ const siteContent = {
       title: "GoodGather",
       subtitle: "Doorstep food donation, as easy as garbage day",
       category: "Business & Strategy",
-      role: "Founder · Concept & website",
+      role: "Founder",
       dates: "Feb 2025 – Present",
       summary:
-        "A service concept where households leave food on the doorstep on " +
-        "Donation Day, and it's collected for local food banks. I designed the " +
-        "model and built a website to present it.",
+        "A not-for-profit in development where households leave food on the " +
+        "doorstep on a monthly Donation Day, and it's collected for local food " +
+        "banks. I'm preparing a one-zone pilot in Burlington or Oakville for 2027.",
       problemLabel: "The problem",
       problem:
-        "Good food is thrown out while over a million Ontarians turn to food " +
-        "banks. Limited hours, awkward locations and busy schedules stop people " +
-        "donating, and most systems can't take fresh food at all. The idea " +
+        "Over a million Ontarians turn to food banks, yet limited hours, awkward " +
+        "locations and busy schedules stop many people from donating. The idea " +
         "started at a food bank in Burlington, where I saw this up close.",
       contribution:
-        "I designed the whole concept and built an interactive website to " +
-        "present it: the collection route, the GatherBox for perishables, a " +
-        "rewards program and membership tiers, all backed by Ontario data.",
+        "I designed the concept, researched the rules it has to follow and " +
+        "reshaped the model around them, and built a website to present it.",
       highlights: [
         "Modelled Donation Day on a routine every household already knows: garbage day.",
-        "Designed the GatherBox and food-safety rules so fresh food can be donated too.",
-        "Grocery partners fund reward coupons, giving them foot traffic and donors a reason to keep giving.",
-        "Grounded in data from Feed Ontario, PROOF and Second Harvest.",
+        "Residents leave a reusable bag of shelf-stable food on the porch, so donating takes no trip and no planning.",
+        "Designed a rewards idea where grocery partners could fund coupons, giving them foot traffic and donors a reason to keep giving.",
+        "Wrote a staged business plan: costing and funding across three scenarios, a market and competitor analysis and a 20-item risk review, backed by Statistics Canada and Food Banks Canada data.",
+        "Researched Ontario and federal legal and food-safety rules, which led me to a not-for-profit structure and to drop food types the rules don't allow.",
+        "Pitched it at the 2024-25 DECA Provincials.",
       ],
       learned:
-        "Designing around habits people already have, and making a model work for every side: donors, food banks and partners.",
-      tools: ["Business model design", "Website design", "Market research"],
+        "Designing around habits people already have, and letting the legal and food-safety rules shape the model from the start instead of working around them.",
+      tools: ["Business planning", "Market research", "Claude Code"],
       skills: ["Entrepreneurship", "Social impact", "Business modelling", "Systems thinking"],
-      images: ["assets/projects/goodgather-1.jpg", "assets/projects/goodgather-2.jpg"],
+      images: ["assets/projects/goodgather-1.jpg"],
       imageAlts: [
         "GoodGather website home page: 'Giving, made effortless.' over an aerial photo of a suburban neighbourhood",
-        "GoodGather website GatherBox page: 'Fresh food deserves to be shared too.' with a photo of grocery bags of fresh produce",
       ],
       cover: "network",
       github: "",
       live: "projects/goodgather/index.html",
       liveLabel: "Explore the website",
+      // Small note shown under the buttons. "" hides it. EDIT HERE once the new website is up.
+      liveNote: "Heads-up: the GoodGather website is being updated as the plan changes, so some of it is out of date. A new version is coming shortly.",
     },
     {
       id: "kbot-nlp",
@@ -617,7 +674,7 @@ const siteContent = {
     status: "Currently in second year",
     // Intended direction, shown as a plan, not a completed qualification.
     intendedConcentration: "Finance", // EDIT HERE. "" hides it.
-    intendedMinor: "Financial Mathematics", // EDIT HERE. "" hides it.
+    intendedMinor: "Financial Mathematics & Analytics", // EDIT HERE. "" hides it.
     photo: "assets/photos/laurier-campus.jpg", // EDIT HERE
     photoAlt: "Aerial view of Wilfrid Laurier University's Waterloo campus in the fall, with the Golden Hawks field and the city skyline", // EDIT HERE
     focusAreas: [ // EDIT HERE
@@ -651,21 +708,25 @@ const siteContent = {
         { name: "Python", usedIn: ["student-cost-calculator", "kbot-nlp"] },
         { name: "R", usedIn: ["german-credit-risk"] },
         { name: "SQL", usedIn: ["Intro to SQL certificate (Laurier)"] },
+        { name: "Excel", usedIn: ["hospital-expense-model"] },
         { name: "Luau (Roblox scripting)", usedIn: ["scrub-in", "reel-it"] },
-        { name: "Statistical modelling", usedIn: ["german-credit-risk"] },
+        { name: "Statistical & regression modelling", usedIn: ["hospital-expense-model", "german-credit-risk"] },
         { name: "Natural language processing", usedIn: ["kbot-nlp"] },
         { name: "Game development (Roblox Studio)", usedIn: ["scrub-in", "reel-it"] },
         { name: "Git & GitHub", usedIn: [] },
+        { name: "Building with AI (Claude Code, Claude Design, co-agents)", usedIn: ["goodgather"] },
         { name: "Web design", usedIn: ["SummerGlockzz", "goodgather"] },
       ],
     },
     {
       category: "Data & analysis",
       items: [
-        { name: "Statistical analysis", usedIn: ["german-credit-risk"] },
+        { name: "Statistical analysis", usedIn: ["hospital-expense-model", "german-credit-risk"] },
         { name: "Data cleaning & feature engineering", usedIn: ["german-credit-risk"] },
         { name: "Data visualization", usedIn: ["student-cost-calculator"] },
         { name: "Financial projections & modelling", usedIn: ["cineplex-case"] },
+        { name: "Hypothesis testing", usedIn: ["hospital-expense-model"] },
+        { name: "Stock pitch analysis", usedIn: ["Laurier PRISM"] },
         { name: "Data querying & aggregation", usedIn: ["Intro to SQL certificate"] },
       ],
     },
@@ -676,6 +737,7 @@ const siteContent = {
         { name: "Market analysis", usedIn: ["cineplex-case"] },
         { name: "Entrepreneurship", usedIn: ["goodgather"] },
         { name: "Social media marketing", usedIn: ["SummerGlockzz"] },
+        { name: "Presenting & pitching", usedIn: ["DECA Provincials", "cineplex-case"] },
         { name: "Leadership & mentoring", usedIn: ["DECA", "Cineplex case"] },
         { name: "Customer service", usedIn: ["Longo's", "Laurier Athletics"] },
         { name: "Teamwork & communication", usedIn: ["Longo's", "Laurier Athletics"] },
@@ -684,7 +746,7 @@ const siteContent = {
   ],
 
   // Tools and libraries (shown as compact chips).
-  tools: ["Git", "VS Code", "RStudio", "Google Cloud Platform", "BigQuery", "Looker", "Streamlit", "Roblox Studio", "Wix", "Shopify", "pandas", "matplotlib", "NLTK", "spaCy", "tidyverse", "ggplot2", "tidymodels"], // EDIT HERE
+  tools: ["Excel", "Claude Code", "Claude Design", "Google Analytics", "Google Tag Manager", "Git", "VS Code", "RStudio", "Google Cloud Platform", "BigQuery", "Looker", "Streamlit", "Roblox Studio", "Wix", "Shopify", "pandas", "matplotlib", "NLTK", "spaCy", "tidyverse", "ggplot2", "tidymodels"], // EDIT HERE
 
   // Certifications. "image" = the certificate picture that pops up when clicked ("" = not clickable).
   certifications: [ // EDIT HERE
