@@ -621,7 +621,7 @@ const siteContent = {
       skills: ["Entrepreneurship", "Social impact", "Business modelling", "Systems thinking"],
       images: ["assets/projects/goodgather-1.jpg"],
       imageAlts: [
-        "GoodGather website home page: 'Giving, made effortless.' over an aerial photo of a suburban neighbourhood",
+        "GoodGather website home page: 'Giving, made effortless.' beside paper bags of food left at a front door",
       ],
       cover: "network",
       github: "",
