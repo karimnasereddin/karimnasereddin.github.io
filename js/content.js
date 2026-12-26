@@ -625,10 +625,10 @@ const siteContent = {
       ],
       cover: "network",
       github: "",
-      live: "projects/goodgather/index.html",
+      live: "https://goodgather.karimnasereddin.ca/",
       liveLabel: "Explore the website",
-      // Small note shown under the buttons. "" hides it. EDIT HERE once the new website is up.
-      liveNote: "Heads-up: the GoodGather website is being updated as the plan changes, so some of it is out of date. A new version is coming shortly.",
+      // Small note shown under the buttons. "" hides it.
+      liveNote: "",
     },
     {
       id: "kbot-nlp",
@@ -684,13 +684,12 @@ const siteContent = {
     // The items below are hidden until filled in.
     gpa: "", // EDIT HERE (optional), e.g. "3.8 / 4.0"
     coursework: [], // EDIT HERE, e.g. ["BU111: Understanding the Business Environment", "EC120: Microeconomics"]
-    awards: [ // EDIT HERE
-      { name: "Valedictorian, Class of 2020", year: "2020" },
-    ],
+    awards: [], // EDIT HERE: university awards only (shown in the Laurier section)
 
     // Earlier education.
     previous: [ // EDIT HERE
       { school: "Garth Webb Secondary School", program: "Ontario Secondary School Diploma", place: "Oakville, ON", dates: "2021 – 2025" },
+      { school: "Captain R. Wilson Public School", program: "Elementary school · Valedictorian", place: "Oakville, ON", dates: "Class of 2020" },
     ],
   },
 
